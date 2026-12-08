@@ -8,7 +8,7 @@
 //
 // Ports:
 //    clk:              - Clock input
-//    clr:              - Asynchronous reset
+//    clr:              - Synchronous reset
 //    tick:             - Input signal to pulse the `tick_event` when not in
 //                        `edit_mode`
 //    edit_mode:        - Input signal to represent State whether module is

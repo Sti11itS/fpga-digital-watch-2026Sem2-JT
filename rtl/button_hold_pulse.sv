@@ -1,4 +1,6 @@
 // Button Hold Pulse
+// DS Project Assignment 1
+// Settable Watch / Section 7.4 / Module 1.11
 // When the button is pressed for a specified number of clock cycles, returns
 // HIGH for only one clock cycle, returns LOW while button remains pressed,
 // and when released.

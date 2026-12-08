@@ -1,4 +1,6 @@
 // Seven-segment display decoder for hexadecimal digits (0-F).
+// DS Project Assignment 1
+// Development Cycle / Section 5.0 / Module 1.1
 //
 // Parameters:
 //   ACTIVE_LOW:            - 1 for active-low LEDs, 0 for active-high.

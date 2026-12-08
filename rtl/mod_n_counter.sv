@@ -1,6 +1,8 @@
 // Modulo N Counter
+// DS Project Assignment 1
+// Time Display / Section 6.5 / Module 1.5
 // This module implements a modulo N counter that counts from 0 to N-1 and wraps
-// around to 0 when it reaches N. The counter can be reset asynchronously and is
+// around to 0 when it reaches N. The counter can be reset synchronously and is
 // enabled by an input signal.
 //
 // Parameters:
@@ -9,7 +11,7 @@
 //
 // Ports:
 //   clk    - Clock input.
-//   rst    - Asynchronous reset input.
+//   rst    - Synchronous reset input.
 //   enable - When high, the counter is enabled.
 //   count  - Output count value (0 to N-1).
 //
@@ -33,7 +35,7 @@ module mod_n_counter #(
 
   // State, and Output Logic
   always_ff @(posedge clk) begin
-    if (rst) count <= WIDTH'(0);  // Asynchronous reset to 0
+    if (rst) count <= WIDTH'(0);  // Synchronous reset to 0
     else if (enable) count <= next_count;
   end
 

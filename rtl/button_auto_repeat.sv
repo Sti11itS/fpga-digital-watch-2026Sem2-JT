@@ -1,4 +1,6 @@
 // Button Auto Repeat
+// DS Project Assignment 1
+// Settable Watch / Section 7.5 / Module 1.12
 // When the button is first pressed, a pulse is sent. As long as the button
 // remains pressed for at least HOLD_CYCLES, a pulse is sent every
 // REPEAT_CYCLES starting from the end of HOLD_CYCLES.

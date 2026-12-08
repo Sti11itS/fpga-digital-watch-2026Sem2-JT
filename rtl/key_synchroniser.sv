@@ -1,4 +1,6 @@
 // Key Synchroniser
+// DS Project Assignment 1
+// Settable Watch / Section 7.9 / Module 1.16
 // Digital Inputs require debouncing and sychronisation. DE1-SoC push buttons
 // are debounced in hardware. Only sychronisation is required.
 // DE1-SoC push buttons are Active-LOW, meaning LOW when pressed and HIGH

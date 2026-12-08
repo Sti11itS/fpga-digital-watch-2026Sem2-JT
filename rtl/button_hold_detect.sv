@@ -1,4 +1,6 @@
 // Button Hold Detect
+// DS Project Assignment 1
+// Settable Watch / Section 7.3 / Module 1.10
 // When the button is pressed for a specified number of clock cycles, returns
 // HIGH as long as the button remains pressed.
 //

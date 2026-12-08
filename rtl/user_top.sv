@@ -1,3 +1,6 @@
+// DS Project Assignment 1
+// Settable Watch / Section 7.11 / Module 1.19
+
 // ------------------------------------------------------------------
 // WARNING: This file is used by the automated test suite. Do not
 // modify it.

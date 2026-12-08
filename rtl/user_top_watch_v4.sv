@@ -1,3 +1,7 @@
+// DS Project Assignment 1
+// Settable Watch / Section 7.16 / Module 1.23
+// Accurate Time Setting (Watch V4)
+
 // ------------------------------------------------------------------
 // WARNING: This file is used by the automated test suite. Do not
 // modify it.

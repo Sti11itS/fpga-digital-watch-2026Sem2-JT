@@ -1,4 +1,6 @@
 // Edit Mode Selector
+// DS Project Assignment 1
+// Settable Watch / Section 7.7 / Module 1.14
 // Long-pressing the button brings the watch into Edit Mode with 'seconds' as
 // first editable mode. Short press once brings it to 'minutes' mode and once
 // more into 'hours' mode. Subsequent short presses does nothing.

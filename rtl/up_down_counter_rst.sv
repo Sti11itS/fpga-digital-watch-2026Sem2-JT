@@ -1,11 +1,13 @@
 // Up_Down_Counter_Rst
+// DS Project Assignment 2
+// Formal Verification / Section 3.1 / Module 2.1
 // To act as a standard Counter, whose modulus value is determined by the
 // MAX parameter argument that was passed into it. The counter will count up
 // when the up input is high, and count down when the up input is low. The
 // counter will wrap back to 0 when the maximum value is reached, and wrap
 // back to the maximum value when the minimum value is reached for up and
 // down counting, respectively.
-// The input `rst` signal allows asynchronous reseting of the `count` output
+// The input `rst` signal allows synchronous reseting of the `count` output
 //
 // Parameters:
 //   MAX    - Maximum count value (default: 2).

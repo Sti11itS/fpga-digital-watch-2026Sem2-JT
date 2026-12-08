@@ -1,4 +1,6 @@
 // Cascade Counter
+// DS Project Assignment 2
+// Stopwatch / Section 4.3 / Module 2.2
 // Consists of three cascading Modulo N Counters that syncs three sets of
 // counters together, where the rollover of initial counter performs the tick
 // for the next counter.
@@ -13,7 +15,7 @@
 //
 // Ports:
 //    clk:              - Clock input
-//    rst:              - Asynchronous reset input
+//    rst:              - Synchronous reset input
 //    enable:           - When HIGH, module is enabled
 //    [W2-1:0] count2:  - Output Signal of counter N2 (0 to N2-1)
 //    [W1-1:0] count1:  - Output Signal of counter N1 (0 to N1-1)

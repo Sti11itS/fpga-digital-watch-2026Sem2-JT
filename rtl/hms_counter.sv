@@ -1,4 +1,6 @@
 // HMS Counter
+// DS Project Assignment 1
+// Time Display / Section 6.4 / Module 1.4
 // This module implements a Hours-Minutes-Seconds (HMS) counter using three
 // up-down counters. The counter increments the seconds, minutes, and hours
 // based on the enable signal and rolls over when reaching the maximum values.

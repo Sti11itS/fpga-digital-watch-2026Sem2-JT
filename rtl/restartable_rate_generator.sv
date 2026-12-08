@@ -1,4 +1,6 @@
 // Restartable Rate Generator
+// DS Project Assignment 1
+// Time Display / Section 6.6 / Module 1.6
 // Generates a Mod-N counter that produces a tick at a specified rate when
 // enabled. The rate is defined by the CYCLE_COUNT parameter. The generated
 // Mod_CYCLE_COUNT counter can be restarted by deasserting and reasserting

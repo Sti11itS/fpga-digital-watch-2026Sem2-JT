@@ -1,3 +1,7 @@
+// DS Project Assignment 1
+// Settable Watch / Section 7.14 / Module 1.21
+// Mode Selection (Watch V2)
+
 // ------------------------------------------------------------------
 // WARNING: This file is used by the automated test suite. Do not
 // modify it.
@@ -127,7 +131,7 @@ module user_top_watch_v2 #(
   assign minutes_edit = (mode_enable == 3'b010);
   assign hours_edit   = (mode_enable == 3'b100);
 
-  // Flashing Edit Mode at 2Hz with 10% Duty Cycle
+  // Flashing Edit Mode at 2Hz with 80% Duty Cycle
   logic pwm_out;
   logic rst;
   assign rst = (mode_enable == 3'b000);

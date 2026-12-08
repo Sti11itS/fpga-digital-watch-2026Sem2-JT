@@ -1,4 +1,6 @@
 // Editable Counter
+// DS Project Assignment 1
+// Settable Watch / Section 7.8 / Module 1.15
 // This module will be used to represent the Hours, Minutes and Seconds of
 // the Watch.
 //

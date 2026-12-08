@@ -1,3 +1,6 @@
+// DS Project Assignment 1
+// Settable Watch / Section 7.11 / Module 1.18
+
 // ------------------------------------------------------------------
 // Board wrapper for the DE1-SoC.
 //

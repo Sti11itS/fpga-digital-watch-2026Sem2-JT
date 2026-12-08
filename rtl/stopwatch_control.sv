@@ -31,26 +31,44 @@ module stopwatch_control (
     output logic lap_hold          // Freeze(1) or Live(0)
 );
 
-  logic [2:0] state, next_state;
-  initial state = 3'b000;
+  // Immediate Initialisation, see Appendix B
+  logic [2:0] state = 3'b000, next_state;
 
+  // Only one button press is allowed at one time.
+  // If both buttons are pressed, nothing must happen.
   wire ss_only = rise_start_stop && !rise_lap;
   wire lap_only = !rise_start_stop && rise_lap;
 
+  // State Register
   always_ff @(posedge clk) begin
     state <= next_state;
   end
 
-  assign next_state[1] = ss_only ? !state[1] : state[1];
-  assign next_state[0] = ((counter_enable || lap_hold) && lap_only) ? !state[0] : state[0];
-
-  // TODO: Fix this Latch!!!
-  always_latch begin
-    if (!(counter_enable || lap_hold)) begin
-      next_state[2] = lap_only;
+  // WIRE vs REG vs LOGIC
+  // Cannot mix both continuous assignment and combinational/procedural
+  // block for the same `logic` variable. Thus need an intermediary `reg`
+  // variable to store the combinational logic result before continuous
+  // assigning it to next_state[2], which is a `logic` variable resolved
+  // to `wire` type.
+  // Also, only `wire` can have multiple drivers, whereas `reg` and
+  // `logic` can only have one driver.
+  // See 7.8 Editable Counter
+  reg rst_reg_logic;
+  always_comb begin
+    if (!(counter_enable || lap_hold) && lap_only) begin
+      rst_reg_logic = 1'b1;
+    end else begin
+      rst_reg_logic = 1'b0;
     end
   end
 
+  // Next-State Logic
+  // Only `wire` can be continuously assigned
+  assign next_state[2] = rst_reg_logic;
+  assign next_state[1] = ss_only ? !state[1] : state[1];
+  assign next_state[0] = ((counter_enable || lap_hold) && lap_only) ? !state[0] : state[0];
+
+  // Output Logic
   assign counter_rst = state[2];
   assign counter_enable = state[1];
   assign lap_hold = state[0];

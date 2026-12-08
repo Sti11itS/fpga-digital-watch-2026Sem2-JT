@@ -1,4 +1,6 @@
 // Rising Edge Detector
+// DS Project Assignment 1
+// Settable Watch / Section 7.2 / Module 1.9
 // The output signal `rise` is asserted immediately when input signal `sig_in`
 // transitions from low to high, and deasserted when `sig_in` becomes low OR
 // when the next rising edge of the clock captures the `sig_in` high signal,

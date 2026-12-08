@@ -1,3 +1,7 @@
+// DS Project Assignment 1
+// Settable Watch / Section 7.13 / Module 1.20
+// Timekeeping (Watch V1)
+
 // ------------------------------------------------------------------
 // WARNING: This file is used by the automated test suite. Do not
 // modify it.

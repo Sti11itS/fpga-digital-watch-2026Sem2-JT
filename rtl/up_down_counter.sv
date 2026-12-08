@@ -1,4 +1,6 @@
 // Up_Down_Counter
+// DS Project Assignment 1
+// Time Display / Section 6.2 / Module 1.2
 // To act as a standard Counter, whose modulus value is determined by the
 // MAX parameter argument that was passed into it. The counter will count up
 // when the up input is high, and count down when the up input is low. The

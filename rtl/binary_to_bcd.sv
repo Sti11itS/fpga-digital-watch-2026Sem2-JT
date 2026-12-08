@@ -1,4 +1,6 @@
 // Binary to Binary-Coded Decimal (BCD) Converter
+// DS Project Assignment 1
+// Time Display / Section 6.3 / Module 1.3
 // Displaying hours, minutes, and seconds on seven-segement displays
 // requires a binary to binary-coded decimal (BCD) converter.
 // This module converts a 7-bit binary input (0-99) into two

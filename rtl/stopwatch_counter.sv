@@ -8,7 +8,7 @@
 //
 // Ports:
 //    clk:                - Clock input
-//    rst:                - Asynchronous reset input
+//    rst:                - Synchronous reset input
 //    enable:             - When HIGH, module is enabled
 //    [6:0] minutes:      - Output Signal for 7'd99 minutes
 //    [5:0] seconds:      - Output Signal for 6'd59 seconds

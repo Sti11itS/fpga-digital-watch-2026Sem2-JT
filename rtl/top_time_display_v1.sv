@@ -1,4 +1,6 @@
 // Top Time Display V1
+// DS Project Assignment 1
+// Time Display / Section 6.7 / Module 1.7
 // Top Level Module to diplay the time in HH:MM:SS with 2 Switches controlling
 // 4 clock speeds.
 //

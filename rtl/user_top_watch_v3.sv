@@ -1,3 +1,7 @@
+// DS Project Assignment 1
+// Settable Watch / Section 7.15 / Module 1.22
+// Settable Watch (Watch V3)
+
 // ------------------------------------------------------------------
 // WARNING: This file is used by the automated test suite. Do not
 // modify it.
@@ -158,7 +162,7 @@ module user_top_watch_v3 #(
       .pulse(inc)
   );
 
-  // Increment pulses on button[0] press
+  // Decrement pulses on button[0] press
   logic dec;
   button_auto_repeat #(
       .HOLD_CYCLES  (CYCLES_PER_SECOND / 2),

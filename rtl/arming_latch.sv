@@ -1,4 +1,6 @@
 // Arming Latch
+// DS Project Assignment 1
+// Settable Watch / Section 7.6 / Module 1.13
 // Module that tracks status of itself via output `armed` by inputs `arm`
 // and `disarm`. Port names reflect intended use rather that specific
 // implementation to allow reusability.
