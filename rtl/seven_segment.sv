@@ -4,13 +4,21 @@
 //
 // Parameters:
 //   ACTIVE_LOW:            - 1 for active-low LEDs, 0 for active-high.
+//                            Default: 1 (active-low).
 //
 // Ports:
 //   digit          [3:0]   - Hexadecimal digit to display (0x0 to 0xF).
 //   blank                  - When high, all segments are turned off.
 //   segments       [6:0]   - Segment outputs [g,f,e,d,c,b,a].
 //
-// logic datatype default length is 1-bit long
+// Local Variables:
+//   segments_active_high [6:0] - Internal signal for active-high segment outputs.
+//
+// In SystemVerilog, the `logic` datatype can resolve to either `wire` or `reg`
+// `assign` statements drive `wire` types continuously and can have multiple drivers
+// `always` blocks drive `reg` types with combinational/sequential logic
+// and can have only one driver
+// `logic` datatype default length is 1-bit long
 
 `timescale 1ns / 1ps
 
@@ -46,6 +54,7 @@ module seven_segment #(
         4'hf: segments_active_high = 7'b1110001;  // a,e,f,g
       endcase
 
+  // Output Logic
   assign segments = ACTIVE_LOW != 0 ? ~segments_active_high : segments_active_high;
 
 endmodule

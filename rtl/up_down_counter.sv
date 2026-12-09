@@ -8,6 +8,9 @@
 // back to the maximum value when the minimum value is reached for up and
 // down counting, respectively.
 //
+// This module is an INDEX counter, where the output `count` goes from
+// 0 to MAX, inclusive
+//
 // Parameters:
 //   MAX    - Maximum count value (default: 2).
 //   WIDTH  - Width of the count output (default: 2).
@@ -16,6 +19,7 @@
 //   clk    - Clock input.
 //   enable - When high, the counter is enabled.
 //   up     - When high, the counter counts up; when low, counts down.
+//   count  - Output count value (0 to MAX).
 //
 
 `timescale 1ns / 1ps

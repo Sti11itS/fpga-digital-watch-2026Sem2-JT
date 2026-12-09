@@ -12,7 +12,7 @@
 // into it. Up is always up.
 // The rollover is handled here, at the Next-State Logic section, which
 // checks if the seconds or minutes have reached their maximum values and sets
-// the corresponding rollover signals accordingly.
+// the corresponding rollover pulse signals accordingly.
 //
 // Parameters:
 //   N_HOURS:             - Number of hours (default: 24).
@@ -28,6 +28,20 @@
 //   hours [W_HOURS-1:0]:     - Output for hours   (0 to N_HOURS-1).
 //   minutes [W_MINUTES-1:0]: - Output for minutes (0 to N_MINUTES-1).
 //   seconds [W_SECONDS-1:0]: - Output for seconds (0 to N_SECONDS-1).
+//
+// Local Variables:
+//   MaxMinutes:          - Local parameter from N_MINUTES.
+//   MaxSeconds:          - Local parameter from N_SECONDS.
+//   second_rollover:     - u_minute enable pulse signal from seconds rollover
+//   minute_rollover:     - u_second enable pulse signal from minutes rollover
+//
+// Bit-width tracking is introduced here. Off-by-one errors occur frequently
+// because of this. In this case, the `up_down_counter` modules instantiated
+// return count values from 0 to MAX, inclusive, ie. an INDEX counter. Thus,
+// the input MAX value is the desired LENGTH value reduced by 1.
+//
+// Immediate initialisation not applicable here because the `up_down_counter`
+// modules instantiated here provides it.
 //
 
 `timescale 1ns / 1ps
@@ -54,7 +68,8 @@ module hms_counter #(
   localparam logic [W_SECONDS-1:0] MaxSeconds = W_SECONDS'(N_SECONDS - 1);
   logic second_rollover, minute_rollover;
 
-  // State Logic
+  // State Logic and Output Logic
+  // Hours
   up_down_counter #(
       .MAX  (N_HOURS - 1),
       .WIDTH(W_HOURS)
@@ -65,6 +80,7 @@ module hms_counter #(
       .count(hours)
   );
 
+  // Minutes
   up_down_counter #(
       .MAX  (N_MINUTES - 1),
       .WIDTH(W_MINUTES)
@@ -75,6 +91,7 @@ module hms_counter #(
       .count(minutes)
   );
 
+  // Seconds
   up_down_counter #(
       .MAX  (N_SECONDS - 1),
       .WIDTH(W_SECONDS)
@@ -86,6 +103,7 @@ module hms_counter #(
   );
 
   // Next-State Logic
+  // minute_rollover and second_rollover are resolved as `reg`
   always_comb begin
     if (enable && minutes == MaxMinutes && seconds == MaxSeconds) minute_rollover = 1'b1;
     else minute_rollover = 1'b0;
