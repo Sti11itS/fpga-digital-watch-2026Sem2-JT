@@ -26,6 +26,13 @@
 //                    its maximum value.
 //   running:       - Indicates whether the rate generator is enabled based
 //                    on input signal `run`.
+//
+// Introduction to the `generate` statement
+// A learning opportunity to showcase the `generate` statement
+//
+// Also, this module is built as a Moore FSM, where the output `tick` is based
+// only on state and not on any input signals. See `running`
+//
 
 `timescale 1ns / 1ps
 
@@ -44,6 +51,7 @@ module restartable_rate_generator #(
   // Becomes high at the end of each cycle
   logic tick_qualifier;
 
+  // Generate a Mod-N counter based on the CYCLE_COUNT parameter
   generate
     if (CYCLE_COUNT > 1) begin : g_general
       logic rst_count;
@@ -67,8 +75,8 @@ module restartable_rate_generator #(
     end
   endgenerate
 
-  // Running state logic
-  logic running = 1'b0;
+  // Running State Logic
+  logic running = 1'b0;  // Immediate Initialisation, affects `tick` output
   always_ff @(posedge clk) running <= run;
 
   // Output Logic
